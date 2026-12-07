@@ -1,0 +1,4 @@
+'Erdos740.hostGraph_chromaticCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos740.subgraph_chromaticCardinal_le_aleph0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos740.not_erdos_740' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos740Challenge.erdos_740' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalized Disproof of Erdős Problem 740 in Lean 4"
+  description: >-
+    Machine-checked Lean 4 (v4.36.0) + Mathlib formalization disproving Erdős
+    Problem 740 (FormalConjectures/ErdosProblems/740.lean) uniformly across all
+    universes u. Formalizes Johan Land's (September 2026) elementary sequence-tree
+    comparability graph construction: the prefix-comparability graph hostGraph on
+    injective sequences t : α → ℕ of countable ordinal length α < ω₁ satisfies
+    chromaticCardinal hostGraph = ℵ₁ (upper bound by sequence-length coloring;
+    lower bound by transfinite well-founded diagonalization against any ℕ-coloring),
+    while every triangle-free subgraph H of hostGraph admits a proper Option ℕ
+    coloring and therefore satisfies chromaticCardinal H.coe ≤ ℵ₀. Bridging
+    NoShortOddCycle H.coe 3 to H.coe.CliqueFree 3 refutes the conjecture already
+    at r = 3. This repository is a source-based formalization of Land's proof
+    and makes no claim of mathematical originality.
+  authors:
+    - "Ying Chen"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ying Chen"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05C15", "05C63", "03E05", "68V20"]
+
+sources:
+  - title: "A sequence-tree obstruction to preserving uncountable chromatic number (Erdős Problem 740, a negative answer)"
+    authors:
+      - "Johan Land"
+    id: "https://github.com/beetree/math_erdos_740"
+    type: "preprint"
+    location: "GitHub repository beetree/math_erdos_740 (September 2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary mathematical source formalized by this repository. Erdos740/Disproof.lean
+      formalizes Land's sequence-tree comparability graph construction of chromatic
+      cardinal ℵ₁ whose triangle-free subgraphs all have countable chromatic cardinal.
+  - title: "On the combinatorial problems which I would most like to see solved"
+    authors:
+      - "Paul Erdős"
+    id: "https://www.erdosproblems.com/740"
+    type: "paper"
+    location: "Combinatorica 1 (1981), 25-42; Erdős Problems #740"
+    relationship: "background"
+    note: >-
+      Poses Erdős Problem 740 asking whether every graph of infinite chromatic
+      number m contains a subgraph of chromatic number m with no odd cycles of
+      length at most r.
+  - title: "A Note on Uncountably Chromatic Graphs"
+    authors:
+      - "Nathan Bowler"
+      - "Max Pitz"
+    id: "https://doi.org/10.37236/13359"
+    type: "paper"
+    location: "The Electronic Journal of Combinatorics 32(1) (2025), #P1.23"
+    relationship: "background"
+    note: >-
+      Related elementary ZFC construction of uncountably chromatic graphs with
+      restricted subgraph structure (no uncountable infinitely connected subgraphs).
+  - title: "Forcing constructions for uncountably chromatic graphs"
+    authors:
+      - "Péter Komjáth"
+      - "Saharon Shelah"
+    id: "Journal of Symbolic Logic 53(3) (1988), 696-707"
+    type: "paper"
+    location: "The Journal of Symbolic Logic 53(3) (1988), 696-707"
+    relationship: "background"
+    note: >-
+      Foundational set-theoretic study of subgraphs, chromatic numbers, and
+      short-cycle avoidance in uncountably chromatic graphs.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "adapts"
+    note: >-
+      The definitions chromaticCardinal and NoShortOddCycle and the negated
+      target statement of Erdos740Challenge.erdos_740 in Challenge.lean and
+      Solution.lean are adapted verbatim from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+      and FormalConjectures/ErdosProblems/740.lean (Apache-2.0).
+
+status:
+  scope: >-
+    Complete, standalone formalization without sorry, native_decide, or custom
+    axioms of the disproof of Erdős Problem 740 (Erdos740Challenge.erdos_740)
+    uniformly across all universes u.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos740Challenge.erdos_740"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-3.1-pro"]
+      framework: "Antigravity + Lean 4.36.0 + Mathlib"
+      tool_setup: >-
+        Lean 4.36.0 + Mathlib formalization and Palomar packaging under author
+        direction, verified with lake --wfail build, AxiomAudit.lean, and kernel
+        Challenge/Solution declaration comparison.
+      cost:
+        wall_time: "single session"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon macOS workstation"
+      prompting_notes: >-
+        Direct Lean 4 formalization of Johan Land's sequence-tree comparability
+        graph proof with exact alignment to FormalConjectures/ErdosProblems/740.lean.
+  spend_usd: "subscription-based"
+  notes: >-
+    All definitions, theorem statements, and proof steps in Challenge.lean,
+    Erdos740/Disproof.lean, Solution.lean, and AxiomAudit.lean were verified
+    against Lean 4's kernel without sorry or Lean.ofReduceBool.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Ying Chen"
+  notes: >-
+    chromaticCardinal and NoShortOddCycle in Challenge.lean match
+    google-deepmind/formal-conjectures verbatim; Erdos740Challenge.erdos_740
+    in Challenge.lean and Solution.lean have alpha-identical kernel Expr and
+    identical universe parameter list [u]; AxiomAudit.lean confirms dependence
+    exclusively on [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos740Challenge"
+  statements:
+    - source: "Johan Land (Sept 2026), Main Theorem (negative answer to Erdős Problem 740)"
+      lean: "Erdos740Challenge.erdos_740"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact negation of FormalConjectures.Erdos740.erdos_740 uniformly for
+        every universe u, proved via Erdos740.hostGraph_chromaticCardinal (ℵ₁),
+        Erdos740.subgraph_chromaticCardinal_le_aleph0 (≤ ℵ₀ for CliqueFree 3),
+        and SimpleGraph.is3Clique_iff_exists_cycle_length_three at r = 3.
+
+acknowledgements: >-
+  Built atop Mathlib4 by the mathlib Community, aligned with Google DeepMind's
+  formal-conjectures, and formalizing Johan Land's September 2026 sequence-tree
+  disproof of Erdős Problem 740.
