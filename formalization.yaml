@@ -5,17 +5,19 @@ project:
   name: "Formalized Disproof of Erdős Problem 740 in Lean 4"
   description: >-
     Machine-checked Lean 4 (v4.36.0) + Mathlib formalization disproving Erdős
-    Problem 740 (FormalConjectures/ErdosProblems/740.lean) uniformly across all
-    universes u. Formalizes Johan Land's (September 2026) elementary sequence-tree
-    comparability graph construction: the prefix-comparability graph hostGraph on
-    injective sequences t : α → ℕ of countable ordinal length α < ω₁ satisfies
-    chromaticCardinal hostGraph = ℵ₁ (upper bound by sequence-length coloring;
-    lower bound by transfinite well-founded diagonalization against any ℕ-coloring),
-    while every triangle-free subgraph H of hostGraph admits a proper Option ℕ
-    coloring and therefore satisfies chromaticCardinal H.coe ≤ ℵ₀. Bridging
-    NoShortOddCycle H.coe 3 to H.coe.CliqueFree 3 refutes the conjecture already
-    at r = 3. This repository is a source-based formalization of Land's proof
-    and makes no claim of mathematical originality.
+    Problem 740 uniformly across all universes u. The compared theorem
+    Erdos740Challenge.erdos_740 asserts the exact negation of
+    FormalConjectures.Erdos740.erdos_740 (FormalConjectures/ErdosProblems/740.lean).
+    In Erdos740/Disproof.lean, this negation is proved by formalizing Johan Land's
+    (6 September 2026) sequence-tree comparability graph construction: the
+    prefix-comparability graph hostGraph on injective sequences t : α → ℕ of
+    countable ordinal length α < ω₁ has chromaticCardinal hostGraph = ℵ₁, while
+    every triangle-free subgraph H of hostGraph admits a proper Option ℕ coloring
+    (hence chromaticCardinal H.coe ≤ ℵ₀), refuting the conjecture at r = 3.
+    This repository is an independent, streamlined source-based Lean 4 (v4.36.0)
+    formalization of Land's proof (Land's own repository beetree/math_erdos_740
+    already includes a Lean 4.34.0-rc2 formalization in Type 0) and makes no claim
+    of mathematical originality.
   authors:
     - "Ying Chen"
   license: "Apache-2.0"
@@ -27,18 +29,20 @@ classification:
   msc2020: ["05C15", "05C63", "03E05", "68V20"]
 
 sources:
-  - title: "A sequence-tree obstruction to preserving uncountable chromatic number (Erdős Problem 740, a negative answer)"
+  - title: "A sequence-tree obstruction to preserving uncountable chromatic number"
     authors:
       - "Johan Land"
     id: "https://github.com/beetree/math_erdos_740"
-    type: "preprint"
-    location: "GitHub repository beetree/math_erdos_740 (September 2026)"
+    type: "paper"
+    location: "Unpublished manuscript erdos_740_full_proof.pdf (subtitle: A counterexample to Erdős Problem 740, 6 September 2026) in beetree/math_erdos_740"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Primary mathematical source formalized by this repository. Erdos740/Disproof.lean
-      formalizes Land's sequence-tree comparability graph construction of chromatic
-      cardinal ℵ₁ whose triangle-free subgraphs all have countable chromatic cardinal.
+      Primary mathematical source formalized by this repository. Note that
+      beetree/math_erdos_740 also contains Johan Land's own Lean 4 (v4.34.0-rc2)
+      formalization in Type 0 (recorded under related_formalizations).
+      Erdos740/Disproof.lean independently formalizes Land's sequence-tree
+      comparability graph proof uniformly across all universes u.
   - title: "On the combinatorial problems which I would most like to see solved"
     authors:
       - "Paul Erdős"
@@ -74,6 +78,15 @@ sources:
       short-cycle avoidance in uncountably chromatic graphs.
 
 related_formalizations:
+  - id: "https://github.com/beetree/math_erdos_740"
+    relationship: "independent"
+    note: >-
+      Johan Land's repository already includes a complete Lean 4 (v4.34.0-rc2)
+      formalization of the same sequence-tree disproof specialized to Type 0
+      using coinfinite positive-integer sequences and a Small.lean universe
+      transport. This repository provides an independent, streamlined Lean 4
+      (v4.36.0) Palomar-packaged formalization working directly on
+      (Ordinal.omega 1 : Ordinal.{u}).ToType uniformly for every universe u.
   - id: "https://github.com/google-deepmind/formal-conjectures"
     relationship: "adapts"
     note: >-
@@ -117,12 +130,20 @@ automation:
         graph proof with exact alignment to FormalConjectures/ErdosProblems/740.lean.
   spend_usd: "subscription-based"
   notes: >-
-    All definitions, theorem statements, and proof steps in Challenge.lean,
-    Erdos740/Disproof.lean, Solution.lean, and AxiomAudit.lean were verified
-    against Lean 4's kernel without sorry or Lean.ofReduceBool.
+    Challenge.lean holds the deliberate sorry placeholder for Palomar's comparator.
+    All proof modules (Erdos740/Disproof.lean, Solution.lean, and AxiomAudit.lean)
+    were verified against Lean 4's kernel, leanchecker, and con-ron without sorry
+    or Lean.ofReduceBool.
 
 fidelity:
-  divergences: "none known"
+  divergences: >-
+    The compared target statement Erdos740Challenge.erdos_740 matches
+    FormalConjectures.Erdos740.erdos_740 (negated) verbatim with no statement-level
+    divergence. At the proof level, Erdos740/Disproof.lean simplifies Johan Land's
+    sequence-tree definition by omitting the unused coinfinite-range constraint and
+    taking values in ℕ rather than ℕ₊, and works natively on
+    (Ordinal.omega 1 : Ordinal.{u}).ToType uniformly across all universes u rather
+    than specializing to Type 0 via Small.lean.
 
 review:
   status: "author-verified"
@@ -138,7 +159,7 @@ review:
 alignment:
   namespace: "Erdos740Challenge"
   statements:
-    - source: "Johan Land (Sept 2026), Main Theorem (negative answer to Erdős Problem 740)"
+    - source: "Johan Land (6 September 2026), A sequence-tree obstruction to preserving uncountable chromatic number (Main Theorem refuting Erdős Problem 740)"
       lean: "Erdos740Challenge.erdos_740"
       module: "Challenge"
       status: "proved"

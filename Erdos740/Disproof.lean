@@ -18,9 +18,9 @@ public import Mathlib.SetTheory.Cardinal.Aleph
 # Disproof of Erdős Problem 740 via the Injective Sequence-Tree Comparability Graph
 
 We formalize the elementary sequence-tree counterexample to Erdős Problem 740 due to
-Johan Land (*A sequence-tree obstruction to preserving uncountable chromatic number
-(Erdős Problem 740, a negative answer)*, September 2026; cf. also Bowler–Pitz (2025) and
-Komjáth–Shelah (1988) for related constructions and set-theoretic results on uncountably
+Johan Land (*A sequence-tree obstruction to preserving uncountable chromatic number*,
+subtitle: *A counterexample to Erdős Problem 740*, 6 September 2026; cf. also Bowler–Pitz (2025)
+and Komjáth–Shelah (1988) for related constructions and set-theoretic results on uncountably
 chromatic graphs):
 
 * `OmegaOne.{u}` is the well-ordered type `(Ordinal.omega 1 : Ordinal.{u}).ToType` of

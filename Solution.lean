@@ -41,8 +41,6 @@ def NoShortOddCycle {V : Type*} (G : SimpleGraph V) (r : ℕ) : Prop :=
 Disproof of Erdős Problem 740: for every universe `u`, it is NOT the case that every graph `G`
 of infinite chromatic cardinal (`ℵ₀ ≤ chromaticCardinal G`) contains, for every `r : ℕ`, a
 subgraph `H` of the same chromatic cardinal avoiding all odd cycles of length `≤ r`.
-Already at `r = 3` (triangle-free subgraphs), there exists a graph of chromatic cardinal `ℵ₁`
-whose every triangle-free subgraph has chromatic cardinal at most `ℵ₀`.
 -/
 theorem erdos_740.{u} :
     ¬ ∀ (V : Type u) (G : SimpleGraph V),

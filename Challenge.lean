@@ -23,8 +23,8 @@ from `google-deepmind/formal-conjectures` verbatim.
 
 *References:*
 - [erdosproblems.com/740](https://www.erdosproblems.com/740)
-- Johan Land, *A sequence-tree obstruction to preserving uncountable chromatic number
-  (Erdős Problem 740, a negative answer)* (September 2026)
+- Johan Land, *A sequence-tree obstruction to preserving uncountable chromatic number*
+  (subtitle: *A counterexample to Erdős Problem 740*, 6 September 2026)
 - Nathan Bowler and Max Pitz, *A Note on Uncountably Chromatic Graphs*,
   Electron. J. Combin. 32(1) (2025), #P1.23 (`doi:10.37236/13359`)
 -/
@@ -49,8 +49,6 @@ def NoShortOddCycle {V : Type*} (G : SimpleGraph V) (r : ℕ) : Prop :=
 Disproof of Erdős Problem 740: for every universe `u`, it is NOT the case that every graph `G`
 of infinite chromatic cardinal (`ℵ₀ ≤ chromaticCardinal G`) contains, for every `r : ℕ`, a
 subgraph `H` of the same chromatic cardinal avoiding all odd cycles of length `≤ r`.
-Already at `r = 3` (triangle-free subgraphs), there exists a graph of chromatic cardinal `ℵ₁`
-whose every triangle-free subgraph has chromatic cardinal at most `ℵ₀`.
 -/
 theorem erdos_740.{u} :
     ¬ ∀ (V : Type u) (G : SimpleGraph V),

@@ -17,7 +17,7 @@ theorem erdos_740.{u} :
 
 ## Proof Overview (`Erdos740/Disproof.lean`)
 
-This repository is a source-based Lean 4 formalization of **Johan Land's** (September 2026) elementary sequence-tree counterexample ([`beetree/math_erdos_740`](https://github.com/beetree/math_erdos_740)):
+This repository is an independent, streamlined source-based Lean 4 (`v4.36.0`) formalization of **Johan Land's** (6 September 2026) elementary sequence-tree counterexample ([`beetree/math_erdos_740`](https://github.com/beetree/math_erdos_740), which already contains Land's own Lean 4.34.0-rc2 `Type 0` formalization):
 
 1. **Sequence-tree host graph (`SeqTree`, `hostGraph`)**: Vertices are injective sequences `t : α → ℕ` indexed by countable ordinals `α : OmegaOne.{u}` (`(Ordinal.omega 1 : Ordinal.{u}).ToType`, of cardinality `ℵ₁`), padded with `0` for `β ≥ α`. Two vertices are adjacent in `hostGraph` iff one is a strict prefix of the other (`IsPrefix`).
 2. **Exact chromatic cardinal (`hostGraph_chromaticCardinal : chromaticCardinal hostGraph = ℵ₁`)**:
@@ -28,7 +28,7 @@ This repository is a source-based Lean 4 formalization of **Johan Land's** (Sept
 
 ## Attribution & Context
 
-- **Primary proof formalized**: Johan Land, *A sequence-tree obstruction to preserving uncountable chromatic number (Erdős Problem 740, a negative answer)*, September 2026 ([`github.com/beetree/math_erdos_740`](https://github.com/beetree/math_erdos_740)). No mathematical originality is claimed for the proof.
+- **Primary proof & prior formalization**: Johan Land, *A sequence-tree obstruction to preserving uncountable chromatic number* (subtitle: *A counterexample to Erdős Problem 740*, 6 September 2026; manuscript and prior Lean 4.34.0-rc2 `Type 0` formalization at [`github.com/beetree/math_erdos_740`](https://github.com/beetree/math_erdos_740)). No mathematical originality is claimed for the proof; this repository provides an independent Palomar-packaged Lean 4.36.0 formalization uniformly across all universes `u`.
 - **Problem statement**: Paul Erdős, *On the combinatorial problems which I would most like to see solved*, Combinatorica 1 (1981), 25–42; [Erdős Problems #740](https://www.erdosproblems.com/740).
 - **Related literature**: Nathan Bowler and Max Pitz, *A Note on Uncountably Chromatic Graphs*, Electron. J. Combin. 32(1) (2025), #P1.23 ([`doi:10.37236/13359`](https://doi.org/10.37236/13359)); Péter Komjáth and Saharon Shelah, *Forcing constructions for uncountably chromatic graphs*, J. Symbolic Logic 53(3) (1988), 696–707.
 
